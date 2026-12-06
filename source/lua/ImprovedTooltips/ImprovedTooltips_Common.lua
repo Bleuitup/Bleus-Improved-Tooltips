@@ -16,29 +16,9 @@ local IT = ImprovedTooltips
 -- Vanilla's atlas of every tech icon: 12 columns of 80px cells.
 IT.kBuildMenuTexture = "ui/buildmenu.dds"
 
--- The mod's own sheet, 448x64: seven 64px cells in one row, all white so they take a tint exactly.
--- Built by tools/build_icons.ps1, and the cell ORDER is part of the contract - append, never reorder.
--- Since 1.2 only the two scoreboard cells are used; the tooltip glyphs went vanilla with build 345,
--- but their cells stay so the order holds.
-IT.kOwnIconTexture = "ui/bleu_tooltip_icons.dds"
-IT.kOwnIconCell =
-{
-	research = 0,   -- hourglass
-	cooldown = 1,   -- stopwatch
-	speedMarine = 2,
-	health = 3,
-	armor = 4,
-	ready = 5,      -- tick, scoreboard
-	notReady = 6,   -- cross, scoreboard
-}
-
--- Pixel coordinates of one cell of the mod's sheet, optionally sampling a window inset from its
--- edges, which magnifies the glyph without touching the sheet.
-function IT.GetOwnIconCoords(cellName, inset)
-	local left = IT.kOwnIconCell[cellName] * 64
-	inset = inset or 0
-	return { left + inset, inset, left + 64 - inset, 64 - inset }
-end
+-- 1.22: the mod's own icon sheet (ui/bleu_tooltip_icons.dds) is no longer shipped. Its last users,
+-- the scoreboard ready and not-ready cells, moved to the SUD Server Admin mod with the ready labels.
+-- tools/build_icons.ps1 still rebuilds it.
 
 ------------------------------------------------------------------------------------------------
 -- Tech lookup by name

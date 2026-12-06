@@ -2,8 +2,7 @@
 
 An NS2 mod of small additions that help commanders, players and spectators read the game: a welder
 icon on nameplates, commander hotkey labels, nutrient mist indicators, an alien shield bar for the
-Centralized HUD bars, tech maps for spectators, and ready labels on the scoreboard under Shine's
-tournament mode.
+Centralized HUD bars, and tech maps for spectators.
 
 It started as research time, cooldowns, health and armor on the commander tooltips, and grew from
 there. **Build 345 made most of that part of NS2 itself** (see [Gone vanilla](#gone-vanilla)), and
@@ -13,7 +12,7 @@ Almost all of it runs on the client. The one server part is the spectator tech m
 team's tech tree sent to the spectators who ask for it. The mod has to be installed server-side
 regardless; see [Servers](#servers).
 
-Version 1.21, for build 345. Published to the Steam Workshop as
+Version 1.22, for build 345. Published to the Steam Workshop as
 [item 3790290682](https://steamcommunity.com/sharedfiles/filedetails/?id=3790290682).
 
 ## What it adds
@@ -26,7 +25,6 @@ Version 1.21, for build 345. Published to the Steam Workshop as
 | Nutrient mist entry in the HUD status row while evolving in a misted egg | The player in the egg | none, always on | `docs/nutrient-mist-indicators.md` |
 | Mucous, vampirism and babbler shields as one segmented bar beside the Centralized health bar, with their total underneath; full = the lifeform's most shield at biomass 1 | Aliens with Centralized HUD bars | SHIELD BAR, on | `docs/alien-shield-bar.md` |
 | Tech maps for neutral spectators: hold the tech map key, 1 or 2 for marines or aliens | Spectators | none; stands down under NSL Mod | `docs/spectator-tech-maps.md` |
-| Ready / Not Ready on each team's scoreboard header under Shine's tournament mode | Everyone | none; inert without the plugin | `docs/tournament-ready-label.md` |
 
 Settings live under Options > Mods > Bleu's Improved Tooltips.
 
@@ -73,7 +71,6 @@ loaded. `ImprovedTooltips_FileHooks.lua` lists them grouped by feature.
 | `lua/Hud/GUIPlayerStatus.lua` | `ImprovedTooltips_MistStatus.lua` | **Client.** Adds a nutrient mist entry to the alien HUD's status row, through the upvalues of `Initialize` |
 | `lua/GUIAdvancedHUDBars.lua` | `ImprovedTooltips_ShieldBar.lua` | **Client.** Wraps `Initialize`, `Uninitialize` and `Update` to add the alien shield bar and its number beside the Centralized bars |
 | `lua/GUIAlienHUD.lua` | `ImprovedTooltips_AlienHUD.lua` | **Client.** Wraps `Update` to hide vanilla's corner shield number while the shield bar stands in for it |
-| `lua/GUIScoreboard.lua` | `ImprovedTooltips_TournamentReady.lua` | **Client.** Ready labels on the team headers under Shine's tournament mode |
 | `lua/menu2/NavBar/Screens/Options/Mods/ModsMenuData.lua` | `ImprovedTooltips_ModsMenu.lua` | **Client and main menu.** The settings panel under Options > Mods |
 | `lua/NetworkMessages.lua` | `ImprovedTooltips_NetworkMessages.lua` | Registers the spectator tech tree request in every VM |
 | `lua/TechTree_Server.lua` | `ImprovedTooltips_SpectatorTechTree.lua` | **Server.** Wraps `SendTechTreeUpdates` to send a team's tech tree to the neutral spectators who asked for it |
@@ -87,7 +84,7 @@ source/lua/entry/ImprovedTooltips.entry          mod entry, points at the FileHo
 source/lua/ImprovedTooltips/
     ImprovedTooltips_FileHooks.lua               registers every hook, grouped by feature
     ImprovedTooltips_Config.lua                  display options and the version
-    ImprovedTooltips_Common.lua                  shared helpers: textures and icon cells, tech lookup,
+    ImprovedTooltips_Common.lua                  shared helpers: textures, tech lookup,
                                                  whether the mist is helping an entity
     ImprovedTooltips_ModsMenu.lua                the settings panel, built from one table of options
 
@@ -109,15 +106,10 @@ source/lua/ImprovedTooltips/
     ImprovedTooltips_ShieldBar.lua               hook on GUIAdvancedHUDBars.lua, alien shield bar
     ImprovedTooltips_AlienHUD.lua                hook on GUIAlienHUD.lua, hides the corner shield number
 
-  scoreboard
-    ImprovedTooltips_TournamentReady.lua         hook on GUIScoreboard.lua
-
   every VM
     ImprovedTooltips_NetworkMessages.lua         hook on NetworkMessages.lua
 
-source/ui/bleu_tooltip_icons.dds                 448x64 icon sheet, 7 cells of 64x64; since 1.2 only
-                                                 the ready and not-ready cells are used
-tools/build_icons.ps1                            regenerates the icon sheet
+tools/build_icons.ps1                            regenerates the old icon sheet, no longer shipped
 tools/check_mod.lua                              static check of source/, run before committing
 preview.jpg                                      Workshop preview, 512x512
 mod.settings                                     Launch Pad project settings
@@ -143,15 +135,7 @@ pass is not proof: NS2 runs Lua 5.1, and nothing inside a function runs.
 
 `ImprovedTooltips_Config.lua`:
 
-- `kVersion` — the mod version, `"1.2"`
-- `kShowTournamentReadyLabels` — the glyph and green/red label at the front of each team's
-  scoreboard header under Shine's tournament mode. Inert when that plugin is not running
-- `kReadyLabelText` / `kNotReadyLabelText` — the label strings, brackets included
-- `kReadyLabelColor` / `kNotReadyLabelColor` — full green and full red. The tick and cross beside
-  them are what carry the meaning for a red/green dichromat
-- `kReadyGlyphHeightScale` — glyph height as a fraction of the label's measured text height
-- `kReadyGlyphGap` / `kReadyLabelGap` — gaps as fractions of the label's text height, glyph to
-  label and label to team name, so they stay in proportion under a scoreboard mod's own font
+- `kVersion` — the mod version, `"1.22"`
 - `kShowWelderNameplateIcon` — a welder icon right of the name of every marine teammate carrying one,
   for the marine commander and marines in the field. On by default, and exposed in the settings panel
 - `kWelderIconCellInset`, `kWelderIconColor` — the build menu welder, cropped from its cell, tinted
@@ -185,7 +169,9 @@ The settings removed in 1.2 leave their saved `BIT_*` values in players' options
 .\tools\build_icons.ps1
 ```
 
-Regenerates `source/ui/bleu_tooltip_icons.dds` from vector drawing code and compresses it with
+Since 1.22 the mod ships no icon sheet of its own: the last cells in use, the scoreboard ready and
+not-ready marks, left with the ready labels. The script is kept as the record of how the sheet was
+made. It regenerates `source/ui/bleu_tooltip_icons.dds` from vector drawing code and compresses it with
 `nvcompress.exe` from the game's `utils/` folder. Pass `-NS2 <path>` if the game is not at the
 default install path. Output is uncompressed RGBA rather than DXT — the sheet is tiny and DXT
 block artifacts are very visible on hard-edged white glyphs.
@@ -218,6 +204,17 @@ The Workshop item is tagged `Must be run on Server` for this reason.
   (MIT licensed); the code is this mod's own.
 
 ## Changelog
+
+**1.22 (Workshop, 2026-12-06)**
+- **The scoreboard ready labels for Shine's tournament mode moved to the SUD Server Admin mod**
+  (Workshop item 3822092803, from its v1.81), which now draws them. SUD Server Admin held its own
+  back while this mod's were on, so a server running both shows exactly one set before and after.
+  The ready label file, its six config constants and the mod's icon sheet
+  (`ui/bleu_tooltip_icons.dds`, whose last used cells were the tick and cross) are gone.
+- **Fix: NAMEPLATE STYLE works with the mod installed.** The game now passes a sixth argument to
+  `GUIUnitStatus:UpdateUnitStatusBlip` (`nameplates`, the NAMEPLATE STYLE option), and the welder
+  icon and mist badge wrappers passed on only the first five, so the option was lost. Both now pass
+  every argument through.
 
 **1.21 (Workshop, 2026-11-15)**
 - **Alien shield bar.** With Centralized HUD bars, an alien's mucous, vampirism and babbler shields

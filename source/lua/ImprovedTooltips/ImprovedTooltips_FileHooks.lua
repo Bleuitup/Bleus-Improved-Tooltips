@@ -12,6 +12,8 @@
 -- additions, the research notification fixes, the biomass bar, the spectator top bar, the arms lab
 -- alert, weapon blip colors, minimap phase gate arrows and the exo weapon bars are part of the game
 -- now, and their hooks are gone.
+--
+-- 1.22: the scoreboard ready labels for Shine's tournament mode moved to the SUD Server Admin mod.
 
 if Client then
 
@@ -38,10 +40,6 @@ if Client then
 	-- hidden meanwhile. GUIAdvancedHUDBars.lua loads when the HUD bars are switched on.
 	ModLoader.SetupFileHook("lua/GUIAdvancedHUDBars.lua", "lua/ImprovedTooltips/ImprovedTooltips_ShieldBar.lua", "post")
 	ModLoader.SetupFileHook("lua/GUIAlienHUD.lua", "lua/ImprovedTooltips/ImprovedTooltips_AlienHUD.lua", "post")
-
-	-- SCOREBOARD: a glyph and a green or red label at the front of each team header while Shine's
-	-- tournament mode is waiting for both teams. Inert when that plugin is not running.
-	ModLoader.SetupFileHook("lua/GUIScoreboard.lua", "lua/ImprovedTooltips/ImprovedTooltips_TournamentReady.lua", "post")
 
 	-- SETTINGS PANEL under Options > Mods. Hooked on the file that declares gModsCategories, so by the
 	-- time we append, the table exists and manageMods is already first in it, which

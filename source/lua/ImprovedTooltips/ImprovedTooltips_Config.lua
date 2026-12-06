@@ -11,46 +11,11 @@
 ImprovedTooltips = ImprovedTooltips or { }
 local IT = ImprovedTooltips
 
-IT.kVersion = "1.21"
+IT.kVersion = "1.22"
 
-------------------------------------------------------------------------------------------------
--- Tournament mode ready labels
-------------------------------------------------------------------------------------------------
---
--- See ImprovedTooltips_TournamentReady.lua. A glyph and a colored label at the front of each
--- team's scoreboard header while Shine's tournament mode waits for both teams to ready up, in
--- place of the corner pip 1.02 drew on the skill badge. Inert unless that plugin is running, and
--- removed entirely once the round starts.
-
-IT.kShowTournamentReadyLabels = true
-
--- The labels themselves. Brackets included deliberately: they read as a status marker rather than
--- as part of the team's name, which is the thing immediately to their right.
-IT.kReadyLabelText = "[Ready]"
-IT.kNotReadyLabelText = "[Not Ready]"
-
--- Full green and full red. These are the one pair a red/green dichromat cannot separate, which is
--- why the tick and the cross are kept beside them: the shape carries the meaning and the color
--- only reinforces it.
-IT.kReadyLabelColor = Color(0, 1, 0, 1)
-IT.kNotReadyLabelColor = Color(1, 0, 0, 1)
-
--- Glyph height as a fraction of the label's own measured text height, so it squares off against
--- the text rather than against the row.
---
--- Two things pull in opposite directions here. A measured text height includes descender space the
--- bracketed label never uses, which argues for a value below 1; but cells 5 and 6 draw their plate
--- inset to pixels 6..52 of a 64 cell, so only 0.72 of whatever this sets is actually inked. At 0.8
--- the visible square came out at 0.58 of the text height and read a shade small beside it. 0.92
--- puts it at 0.66, which sits level with the label's cap height.
-IT.kReadyGlyphHeightScale = 0.92
-
--- Gaps as fractions of the label's own text height: glyph to label, and label to the team name
--- after it. Fractions rather than pixels because a scoreboard mod can set the header in a font of
--- its own choosing, and a gap that stays in proportion to the text looks right in any of them.
--- These reproduce the 6 and 10 pixels they replaced at vanilla's font size.
-IT.kReadyGlyphGap = 0.3
-IT.kReadyLabelGap = 0.5
+-- 1.22: the tournament mode ready labels moved to the SUD Server Admin mod, which draws its own
+-- only while this mod's kShowTournamentReadyLabels is true. That field is gone, so it now always
+-- does.
 
 ------------------------------------------------------------------------------------------------
 -- Welder icon on nameplates

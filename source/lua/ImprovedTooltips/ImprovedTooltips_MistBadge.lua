@@ -128,9 +128,11 @@ local failed = false
 
 local originalUpdateUnitStatusBlip = GUIUnitStatus.UpdateUnitStatusBlip
 
-function GUIUnitStatus:UpdateUnitStatusBlip(blipIndex, localPlayerIsCommander, baseResearchRot, showHints, playerTeamType)
+-- Every argument is passed through as given, so arguments added after build 345 still reach the
+-- original (beta added a sixth, nameplates, on 2026-11-22: the NAMEPLATE STYLE option).
+function GUIUnitStatus:UpdateUnitStatusBlip(blipIndex, ...)
 
-	originalUpdateUnitStatusBlip(self, blipIndex, localPlayerIsCommander, baseResearchRot, showHints, playerTeamType)
+	originalUpdateUnitStatusBlip(self, blipIndex, ...)
 
 	if failed then
 		return

@@ -20,7 +20,8 @@ phase gate arrows and exo weapon bars.
 **Build 345 ported all of those into the base game**, and **1.2 (2026-11-14) removed them**: 27 files, the cooldown and hive state messages,
 nine settings rows, and the CBM module (build 345 replaces CBM). README's "Gone vanilla" table maps
 each to where it lives in build 345. What remains: welder icon on nameplates, commander hotkey
-labels, nutrient mist indicators, spectator tech maps, and Shine tournament ready labels. Tag `v1.12`
+labels, nutrient mist indicators, spectator tech maps and the alien shield bar (the Shine tournament
+ready labels moved to the SUD Server Admin mod in 1.22). Tag `v1.12`
 is the last code with the old features. The tooltip, cooldown, hive, speed, glyph and CBM notes
 below and in `docs/` describe that removed code; keep them as history, and check build 345 before
 reviving any of it. Check new work against the game repo's `beta` branch.
@@ -36,8 +37,8 @@ they were right.
 
 ## Code organization (refactor, 2026-09-17)
 
-- **`ImprovedTooltips_Common.lua` holds anything more than one feature needs**: texture paths and the
-  mod's icon sheet cells (`IT.GetOwnIconCoords`), `IT.GetTechIdByName`, and `IT.GetIsMistHelping`.
+- **`ImprovedTooltips_Common.lua` holds anything more than one feature needs**: texture paths,
+  `IT.GetTechIdByName`, and `IT.GetIsMistHelping`.
   Since 1.2 the version lives in `ImprovedTooltips_Config.lua` (`IT.kVersion`); `Values.lua` is gone.
   Before adding a helper to a feature file, check whether it belongs there.
 - **The Mods panel is one table.** `kOptions` in `ImprovedTooltips_ModsMenu.lua` holds each option's
@@ -195,14 +196,14 @@ and cost time to rule out.
 > `pending-test/*` tag exists, `main` is ahead of the published build — put the test checklist in the
 > tag message, and delete the tag once that work ships. None is outstanding right now.
 
-- **Published: 1.21** (`v1.21`, 2026-11-15). Steam Workshop item `3790290682`. GitHub:
-  https://github.com/Bleuitup/Bleus-Improved-Tooltips. The alien shield bar for the Centralized HUD
+- **Published: 1.22** (`v1.22`, 2026-12-06): the tournament ready labels moved to the SUD Server
+  Admin mod, and the nameplate wrappers pass every argument through (NAMEPLATE STYLE). Steam Workshop
+  item `3790290682`. GitHub: https://github.com/Bleuitup/Bleus-Improved-Tooltips. Before that, 1.21
+  (`v1.21`, 2026-11-15): the alien shield bar for the Centralized HUD
   bars (`docs/alien-shield-bar.md`), on top of 1.2 (`v1.2`, 2026-11-14: the build 345 cleanup plus the
   nutrient mist indicators). Every earlier version is in the README changelog; `v1.12` is the last
   code with the features that went vanilla.
-- **Parked branches.** `feature/centralized-bars-shields` is the 1.06-era first attempt at the shield
-  bar (with the opacity slider and style options the user dropped); superseded by 1.21.
-  `feature/tooltip-text-audit` is planning only and was about the tooltips, now vanilla's.
+- **Parked branches.** `feature/tooltip-text-audit` is planning only and was about the tooltips, now vanilla's.
   `feature/spectator` is design docs only.
 - `preview.jpg` was generated in an earlier conversation with Claude (the user corrected this on
   2026-09-08; an older note here called it their own artwork). It replaced a rougher placeholder.
